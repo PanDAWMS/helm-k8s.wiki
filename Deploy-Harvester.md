@@ -8,7 +8,7 @@ set up `clusterIP` and `MYSQL_PASSWORD`in **mariadb.yaml**
 
 set up `FIXME` part in **panda-harvester.yaml**
 
-set up queue config in **panda-queue.yaml**
+set up Queue configuration in **panda-queue.yaml**
 
 set up `replicas ` and `nameservers` in **deployment-harvester.yaml**
 
@@ -29,7 +29,7 @@ set up all parameter in **values.yaml**
 
     helm install <Name> .
 
-input queue config and proxy by kubectl
+input Queue configuration and proxy by kubectl
 
     kubectl create configmap panda-queue --from-file <queue config file> -o yaml --dry-run | kubectl replace -f -
 
