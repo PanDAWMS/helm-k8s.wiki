@@ -17,3 +17,20 @@ set up `replicas ` and `nameservers` in **deployment-harvester.yaml**
 input proxy secret by kubectl
 
      kubectl create secret generic atlas-proxy --from-file=<proxy file>  -o yaml --dry-run | kubectl replace -f -
+
+
+# Deploy by helm
+
+    git clone https://github.com/PanDAWMS/helm-k8s.git
+
+    cd harvester/helm
+
+set up all parameter in **values.yaml**
+
+    helm install <Name> .
+
+input queue config and proxy by kubectl
+
+    kubectl create configmap panda-queue --from-file <queue config file> -o yaml --dry-run | kubectl replace -f -
+
+    kubectl create secret generic proxy --from-file=<proxy file>  -o yaml --dry-run | kubectl replace -f -
