@@ -4,4 +4,16 @@
 
     cd harvester/kubernetes
 
-set up the `clusterIP` in **mariadb.yaml**
+set up `clusterIP` and `MYSQL_PASSWORD`in **mariadb.yaml**
+
+set up `FIXME` part in **panda-harvester.yaml**
+
+set up queue config in **panda-queue.yaml**
+
+set up `replicas ` and `nameservers` in **deployment-harvester.yaml**
+
+    kubectl apply -f *.yaml 
+
+input proxy secret by kubectl
+
+     kubectl create secret generic atlas-proxy --from-file=**your proxy**  -o yaml --dry-run | kubectl replace -f -
