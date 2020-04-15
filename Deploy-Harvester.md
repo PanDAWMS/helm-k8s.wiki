@@ -19,7 +19,7 @@ input proxy secret by kubectl
      kubectl create secret generic atlas-proxy --from-file=<proxy file>  -o yaml --dry-run | kubectl replace -f -
 
 
-# Deploy by helm
+### Deploy by helm
 
     git clone https://github.com/PanDAWMS/helm-k8s.git
 
