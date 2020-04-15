@@ -16,4 +16,4 @@ set up `replicas ` and `nameservers` in **deployment-harvester.yaml**
 
 input proxy secret by kubectl
 
-     kubectl create secret generic atlas-proxy --from-file=**your proxy**  -o yaml --dry-run | kubectl replace -f -
+     kubectl create secret generic atlas-proxy --from-file=<your proxy>  -o yaml --dry-run | kubectl replace -f -
