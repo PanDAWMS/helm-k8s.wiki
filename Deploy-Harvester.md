@@ -4,7 +4,7 @@
 
     cd harvester/kubernetes
 
-set up `clusterIP` and `MYSQL_PASSWORD`in **mariadb.yaml** #note `clusterIP` should be in subnet.
+set up `clusterIP` and `MYSQL_PASSWORD`in **mariadb.yaml** #note `clusterIP` should be under subnet.
 
 set up `FIXME` part in **panda-harvester.yaml**
 
