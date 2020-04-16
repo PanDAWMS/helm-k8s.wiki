@@ -14,7 +14,7 @@ set up Queue configuration in **panda-queue.yaml**
 
 set up `replicas ` and `nameservers` in **deployment-harvester.yaml**
 
-    kubectl apply -f *.yaml 
+    kubectl apply -f . 
 
 input proxy secret by kubectl
 
