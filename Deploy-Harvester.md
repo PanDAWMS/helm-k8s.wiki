@@ -35,6 +35,8 @@ input Queue configuration and proxy by kubectl
 
     kubectl create secret generic proxy-file --from-file=<proxy file>  -o yaml --dry-run | kubectl replace -f -
 
+The Queue configuration and proxy file will be under directory **/usr/etc/panda/**
+
 ### Submitter configure
 
 use following command to input submitter configure
