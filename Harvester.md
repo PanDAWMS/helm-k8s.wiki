@@ -45,7 +45,7 @@ use following command to input submitter configuration
 
     kubectl create configmap submitter-config --from-file <submitter configure> -o yaml --dry-run | kubectl replace -f -
 
-**submitter configuration** could be file or directory.
+_submitter configuration_ could be file or directory.
 
 The file will be under directory **/usr/etc/panda/**
 
@@ -69,5 +69,23 @@ use following command to list all configmaps
 
     kubectl get configmaps
 
-_panda-common_ is panda-common.cfg
+`panda-common` is panda_common.cfg
+
+`panda-harvester` is panda_harvester.cfg
+
+`panda-queue` is panda_queueconfig.json
+
+You can use
+
+    kubectl edit configmaps <configmaps name>
+
+to edit the config. Or you can use
+
+    kubectl create configmap <configmaps name> --from-file <config file> -o yaml --dry-run | kubectl replace -f -
+
+to replace old config. And reload config by command
+
+    kubectl exec -it <pod name> -- /usr/etc/rc.d/init.d/panda_harvester-uwsgi reload
+
+
 
