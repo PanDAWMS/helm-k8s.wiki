@@ -1,3 +1,5 @@
+# Deployment
+
 ## Deploy by kubectl
 
     git clone https://github.com/PanDAWMS/helm-k8s.git
@@ -37,13 +39,13 @@ input Queue configuration and proxy by kubectl
 
 The Queue configuration and proxy file will be under directory **/usr/etc/panda/**
 
-### Submitter configure
+### Submitter configuration
 
-use following command to input submitter configure
+use following command to input submitter configuration
 
     kubectl create configmap submitter-config --from-file <submitter configure> -o yaml --dry-run | kubectl replace -f -
 
-**submitter configure** could be file or directory.
+**submitter configuration** could be file or directory.
 
 The file will be under directory **/usr/etc/panda/**
 
