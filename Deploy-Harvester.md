@@ -51,7 +51,7 @@ use following command to list all pods
 
     kubectl get pods
 
-The pods named **harvester-deployment-** are harvester pods.
+The pods named **harvester-deployment-xxxxxx** are harvester pods.
 
 use following command to access the pod/container.
 
