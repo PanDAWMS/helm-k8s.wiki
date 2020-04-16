@@ -1,10 +1,10 @@
-### Deploy by kubectl
+## Deploy by kubectl
 
     git clone https://github.com/PanDAWMS/helm-k8s.git
 
     cd harvester/kubernetes
 
-set up `clusterIP` and `MYSQL_PASSWORD`in **mariadb.yaml**
+set up `clusterIP` and `MYSQL_PASSWORD`in **mariadb.yaml** #note `clusterIP` should be in subnet.
 
 set up `FIXME` part in **panda-harvester.yaml**
 
@@ -16,10 +16,10 @@ set up `replicas ` and `nameservers` in **deployment-harvester.yaml**
 
 input proxy secret by kubectl
 
-     kubectl create secret generic atlas-proxy --from-file=<proxy file>  -o yaml --dry-run | kubectl replace -f -
+     kubectl create secret generic proxy-file --from-file=<proxy file>  -o yaml --dry-run | kubectl replace -f -
 
 
-### Deploy by helm
+## Deploy by helm
 
     git clone https://github.com/PanDAWMS/helm-k8s.git
 
@@ -33,4 +33,26 @@ input Queue configuration and proxy by kubectl
 
     kubectl create configmap panda-queue --from-file <queue config file> -o yaml --dry-run | kubectl replace -f -
 
-    kubectl create secret generic proxy --from-file=<proxy file>  -o yaml --dry-run | kubectl replace -f -
+    kubectl create secret generic proxy-file --from-file=<proxy file>  -o yaml --dry-run | kubectl replace -f -
+
+### Submitter configure
+
+use following command to input submitter configure
+
+    kubectl create configmap submitter-config --from-file <submitter configure> -o yaml --dry-run | kubectl replace -f -
+
+<submitter configure> could be file or directory.
+
+The file will be under directory **/usr/etc/panda/**
+
+### How to access harvester container/pod
+
+use following command to list all pods
+
+    kubectl get pods
+
+The pods named **harvester-deployment-** are harvester pods.
+
+use following command to access the pod/container.
+
+    kubectl exec -it <pod name> -- /bin/sh
