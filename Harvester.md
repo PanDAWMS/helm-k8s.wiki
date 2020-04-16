@@ -62,3 +62,12 @@ The pods named **harvester-deployment-xxxxxx** are harvester pods.
 use following command to access the pod/container.
 
     kubectl exec -it <pod name> -- /bin/sh
+
+### How to edit config
+
+use following command to list all configmaps
+
+    kubectl get configmaps
+
+_panda-common_ is panda-common.cfg
+
