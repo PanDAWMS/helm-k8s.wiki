@@ -41,7 +41,7 @@ use following command to input submitter configure
 
     kubectl create configmap submitter-config --from-file <submitter configure> -o yaml --dry-run | kubectl replace -f -
 
-<submitter configure> could be file or directory.
+**<submitter configure>** could be file or directory.
 
 The file will be under directory **/usr/etc/panda/**
 
