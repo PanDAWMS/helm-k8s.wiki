@@ -4,7 +4,7 @@
 
     git clone https://github.com/PanDAWMS/helm-k8s.git
 
-    cd harvester/kubernetes
+    cd helm-k8s/harvester/kubernetes
 
 set up `clusterIP` and `MYSQL_PASSWORD`in **mariadb.yaml** #note `clusterIP` should be under subnet.
 
@@ -25,7 +25,7 @@ input proxy secret by kubectl
 
     git clone https://github.com/PanDAWMS/helm-k8s.git
 
-    cd harvester/helm
+    cd helm-k8s/harvester/helm
 
 set up all parameter in **values.yaml**
 
