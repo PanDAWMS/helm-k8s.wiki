@@ -1,6 +1,42 @@
 # Deployment
 
-## Deploy by kubectl
+We highly recommend you use helm to deploy.
+
+## Deploy by helm
+
+    git clone https://github.com/PanDAWMS/helm-k8s.git
+
+    cd helm-k8s/harvester/harvester-helm
+
+    vim panda-queueconfig.json
+
+set up your panda queue config or you may just overwrite it by cp you config json.
+
+put submitter config file you need into directory **submitter-config**
+
+put proxy file you need into directory **secret**
+
+    vim values.yaml
+
+set up all parameter in **values.yaml**
+
+    helm install . --name <release name>
+
+Helm will create harvester container, configmaps and secrets by a prefix name as your <release name>
+
+You can edit queue configuration and proxy/submitter-config by kubectl
+
+    kubectl create configmap <release name>-panda-queue --from-file <queue config file> -o yaml --dry-run=client | kubectl replace -f -
+
+    kubectl create configmap <release name>-submitter-config --from-file <submitter config file> -o yaml --dry-run=client | kubectl replace -f -
+
+    kubectl create secret generic <release name>-submitter-proxy --from-file=<proxy file>  -o yaml --dry-run=client | kubectl replace -f -
+
+The Queue configuration and proxy file will be under directory **/usr/etc/panda/**
+
+## Deploy by kubectl(Kubernetes)
+
+If you are very familiar with Kubernetes you may modify some yaml files you need.
 
     git clone https://github.com/PanDAWMS/helm-k8s.git
 
@@ -20,25 +56,6 @@ input proxy secret by kubectl
 
      kubectl create secret generic proxy-file --from-file=<proxy file>  -o yaml --dry-run | kubectl replace -f -
 
-
-## Deploy by helm
-
-    git clone https://github.com/PanDAWMS/helm-k8s.git
-
-    cd helm-k8s/harvester/helm
-
-set up all parameter in **values.yaml**
-
-    helm install <Name> .
-
-input Queue configuration and proxy by kubectl
-
-    kubectl create configmap panda-queue --from-file <queue config file> -o yaml --dry-run | kubectl replace -f -
-
-    kubectl create secret generic proxy-file --from-file=<proxy file>  -o yaml --dry-run | kubectl replace -f -
-
-The Queue configuration and proxy file will be under directory **/usr/etc/panda/**
-
 ### Submitter configuration
 
 use following command to input submitter configuration
@@ -57,7 +74,7 @@ use following command to list all pods
 
     kubectl get pods
 
-The pods named **harvester-deployment-xxxxxx** are harvester pods.
+The pods named **<release name>-harvester-<0,1,2,3...>** are harvester pods.
 
 use following command to access the pod/container.
 
