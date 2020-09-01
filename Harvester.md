@@ -74,7 +74,9 @@ use following command to list all pods
 
     kubectl get pods
 
-The pods named **<release name>-harvester-<0,1,2,3...>** are harvester pods.
+The pods named **"release name"-harvester-<0,1,2,3...>** are harvester pods.
+
+Ex: if your release name of helm is atlas, the pod names will be atlas-harvester-0, atlas-harvester-1, atlas-harvester-2...
 
 use following command to access the pod/container.
 
