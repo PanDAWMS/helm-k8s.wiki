@@ -22,7 +22,7 @@ set up all parameter in **values.yaml**
 
     helm install . --name <release name>
 
-Helm will create harvester container, configmaps and secrets by a prefix name as your <release name>
+Helm will create harvester container, configmaps and secrets by a prefix name as your "release name"
 
 You can edit queue configuration and proxy/submitter-config by kubectl
 
